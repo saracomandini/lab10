@@ -1,5 +1,7 @@
 package it.unibo.mvc;
 
+import static javax.swing.JOptionPane.ERROR_MESSAGE;
+
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
@@ -92,7 +94,7 @@ public final class DrawNumberViewImpl implements DrawNumberView {
     @Override
     public void numberIncorrect() {
         JOptionPane.showMessageDialog(frame, "Incorrect Number... try again", "Incorrect Number",
-                JOptionPane.ERROR_MESSAGE);
+                ERROR_MESSAGE);
     }
 
     @Override
@@ -114,5 +116,10 @@ public final class DrawNumberViewImpl implements DrawNumberView {
 
     private void plainMessage(final String msg) {
         JOptionPane.showMessageDialog(frame, msg, "Result", JOptionPane.PLAIN_MESSAGE);
+    }
+
+    @Override
+    public void displayError(final String message) {
+        JOptionPane.showMessageDialog(frame, message, "Error", ERROR_MESSAGE);
     }
 }
